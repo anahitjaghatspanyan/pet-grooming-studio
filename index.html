@@ -1,1 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paws & Polish — Premium Pet Grooming Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://cdn.jsdelivr.net/fontsource/fonts/playfair-display@latest/latin-400-normal.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/fontsource/fonts/playfair-display@latest/latin-700-normal.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-400-normal.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-500-normal.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-600-normal.css" rel="stylesheet">
+<style>
+  :root{
+    --burgundy:#7B2D3B;
+    --burgundy-dark:#5A1F2B;
+    --cream:#FAF6F0;
+    --ivory:#FDFBF7;
+    --blush:#F5E6E0;
+    --blush-light:#F8E8E3;
+    --text-dark:#2D2D2D;
+    --text-light:#6B6B6B;
+    --shadow-sm:0 2px 8px rgba(123,45,59,.08);
+    --shadow-md:0 4px 16px rgba(123,45,59,.12);
+    --shadow-lg:0 8px 32px rgba(123,45,59,.16);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',sans-serif;background:var(--ivory);color:var(--text-dark);line-height:1.6;overflow-x:hidden}
+  h1,h2,h3,h4{font-family:'Playfair Display',serif;color:var(--burgundy);font-weight:700}
+  img{max-width:100%;display:block}
+  .container{max-width:1200px;margin:0 auto;padding:0 20px}
+
+  /* NAVIGATION */
+  nav{background:rgba(253,251,247,.95);backdrop-filter:blur(10px);padding:1.25rem 0;position:sticky;top:0;z-index:1000;box-shadow:var(--shadow-sm);transition:all .3s ease}
+  nav.scrolled{padding:.8rem 0}
+  .nav-content{display:flex;justify-content:space-between;align-items:center}
+  .logo{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:700;color:var(--burgundy);text-decoration:none;display:flex;align-items:center;gap:.5rem}
+  .logo-mark{width:36px;height:36px;background:var(--burgundy);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:1.1rem}
+  .nav-links{display:flex;gap:2rem;list-style:none;align-items:center}
+  .nav-links a{color:var(--text-dark);text-decoration:none;font-weight:500;font-size:.95rem;transition:color .3s ease;position:relative}
+  .nav-links a::after{content:'';position:absolute;bottom:-6px;left:0;width:0;height:2px;background:var(--burgundy);transition:width .3s ease}
+  .nav-links a:hover{color:var(--burgundy)}
+  .nav-links a:hover::after{width:100%}
+  .nav-cta{background:var(--burgundy);color:white !important;padding:.6rem 1.4rem;border-radius:50px;font-weight:600}
+  .nav-cta:hover{background:var(--burgundy-dark);color:white !important}
+  .nav-cta::after{display:none}
+  .mobile-menu-btn{display:none;background:none;border:none;font-size:1.6rem;color:var(--burgundy);cursor:pointer}
+
+  /* HERO */
+  .hero{background:linear-gradient(135deg,var(--cream) 0%,var(--blush-light) 100%);padding:5rem 0;position:relative;overflow:hidden}
+  .hero-content{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+  .hero-text h1{font-size:3.5rem;line-height:1.15;margin-bottom:1.5rem;animation:fadeInUp .8s ease}
+  .hero-text h1 span{color:var(--burgundy);font-style:italic}
+  .hero-text p{font-size:1.15rem;color:var(--text-light);margin-bottom:2rem;animation:fadeInUp .8s ease .2s backwards}
+  .hero-badges{display:flex;gap:1.5rem;margin-bottom:2rem;animation:fadeInUp .8s ease .3s backwards;flex-wrap:wrap}
+  .hero-badge{display:flex;align-items:center;gap:.5rem;font-size:.9rem;color:var(--text-light);font-weight:500}
+  .hero-badge-dot{width:8px;height:8px;background:var(--burgundy);border-radius:50%}
+  .btn{display:inline-block;padding:1rem 2.2rem;background:var(--burgundy);color:white;text-decoration:none;border-radius:50px;font-weight:600;transition:all .3s ease;border:none;cursor:pointer;font-size:1rem;animation:fadeInUp .8s ease .4s backwards}
+  .btn:hover{background:var(--burgundy-dark);transform:translateY(-2px);box-shadow:var(--shadow-md)}
+  .btn-outline{background:transparent;color:var(--burgundy);border:2px solid var(--burgundy);margin-left:.8rem}
+  .btn-outline:hover{background:var(--burgundy);color:white}
+  .hero-image{position:relative;animation:fadeIn 1s ease}
+  .hero-image img{width:100%;height:560px;object-fit:cover;border-radius:30px;box-shadow:var(--shadow-lg);transition:transform .6s ease}
+  .hero-image:hover img{transform:scale(1.02)}
+  .hero-float-card{position:absolute;background:white;padding:1.2rem 1.5rem;border-radius:16px;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:1rem;animation:float 3s ease-in-out infinite}
+  .hero-float-card.top{top:30px;left:-30px}
+  .hero-float-card.bottom{bottom:40px;right:-20px;animation-delay:1.5s}
+  .hero-float-icon{width:44px;height:44px;background:var(--blush-light);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem}
+  .hero-float-card strong{display:block;font-size:1rem;color:var(--text-dark)}
+  .hero-float-card span{font-size:.8rem;color:var(--text-light)}
+
+  /* SECTIONS */
+  section{padding:6rem 0}
+  .section-header{text-align:center;margin-bottom:4rem}
+  .section-tag{display:inline-block;background:var(--blush-light);color:var(--burgundy);padding:.4rem 1.2rem;border-radius:50px;font-size:.85rem;font-weight:600;margin-bottom:1rem;letter-spacing:.5px;text-transform:uppercase}
+  .section-header h2{font-size:2.8rem;margin-bottom:1rem}
+  .section-header p{font-size:1.1rem;color:var(--text-light);max-width:600px;margin:0 auto}
+
+  /* ABOUT */
+  .about{background:var(--ivory)}
+  .about-content{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+  .about-image{position:relative}
+  .about-image img{width:100%;height:500px;object-fit:cover;border-radius:20px;box-shadow:var(--shadow-md);transition:transform .5s ease}
+  .about-image:hover img{transform:scale(1.03)}
+  .about-text h2{font-size:2.5rem;margin-bottom:1.5rem}
+  .about-text p{color:var(--text-light);margin-bottom:1rem;font-size:1.05rem;line-height:1.8}
+  .about-features{list-style:none;margin-top:2rem}
+  .about-features li{display:flex;align-items:center;gap:1rem;margin-bottom:1rem;font-weight:500}
+  .about-features li::before{content:'✓';width:28px;height:28px;background:var(--burgundy);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
+
+  /* BENEFITS */
+  .benefits{background:var(--cream)}
+  .benefits-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem}
+  .benefit-card{background:white;border-radius:20px;padding:2.5rem;text-align:center;transition:all .4s ease;box-shadow:var(--shadow-sm);position:relative;overflow:hidden}
+  .benefit-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,var(--burgundy),var(--blush));transform:scaleX(0);transition:transform .4s ease}
+  .benefit-card:hover::before{transform:scaleX(1)}
+  .benefit-card:hover{transform:translateY(-10px);box-shadow:var(--shadow-lg)}
+  .benefit-icon{width:70px;height:70px;margin:0 auto 1.5rem;background:var(--blush-light);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;transition:all .3s ease}
+  .benefit-card:hover .benefit-icon{background:var(--burgundy);transform:scale(1.1)}
+  .benefit-card h3{font-size:1.4rem;margin-bottom:1rem}
+  .benefit-card p{color:var(--text-light);font-size:.95rem;line-height:1.7}
+
+  /* BEFORE/AFTER */
+  .before-after{background:var(--ivory)}
+  .ba-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:2.5rem}
+  .ba-card{background:white;border-radius:20px;overflow:hidden;box-shadow:var(--shadow-md);transition:all .4s ease}
+  .ba-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+  .ba-images{display:grid;grid-template-columns:1fr 1fr;position:relative}
+  .ba-img{aspect-ratio:1;overflow:hidden;position:relative;background:var(--blush-light)}
+  .ba-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+  .ba-card:hover .ba-img img{transform:scale(1.05)}
+  .ba-label{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.95);color:var(--burgundy);padding:.3rem .9rem;border-radius:20px;font-size:.75rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;z-index:2}
+  .ba-label.after{background:var(--burgundy);color:white}
+  .ba-divider{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;background:white;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-md);z-index:3;font-weight:700;color:var(--burgundy);font-size:1.2rem}
+  .ba-breed{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:rgba(45,45,45,.85);color:white;padding:.3rem .9rem;border-radius:20px;font-size:.75rem;font-weight:600;letter-spacing:.5px;z-index:2;white-space:nowrap}
+  .ba-content{padding:1.5rem}
+  .ba-content h3{font-size:1.3rem;margin-bottom:.5rem}
+  .ba-content p{color:var(--text-light);font-size:.95rem}
+
+  /* CONTACT & SOCIAL */
+  .contact-social{background:var(--cream)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+  .contact-info{background:white;border-radius:20px;padding:2.5rem;box-shadow:var(--shadow-md)}
+  .contact-info h3{font-size:1.8rem;margin-bottom:1.5rem}
+  .contact-item{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.5rem}
+  .contact-icon{width:44px;height:44px;background:var(--burgundy);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .contact-item h4{font-size:1.05rem;margin-bottom:.3rem;font-family:'Inter',sans-serif;color:var(--text-dark);font-weight:600}
+  .contact-item p,.contact-item a{color:var(--text-light);text-decoration:none;font-size:.95rem;line-height:1.6}
+  .contact-item a:hover{color:var(--burgundy)}
+  .social-section{background:white;border-radius:20px;padding:2.5rem;box-shadow:var(--shadow-md)}
+  .social-section h3{font-size:1.8rem;margin-bottom:1.5rem}
+  .social-section p{color:var(--text-light);margin-bottom:2rem;font-size:1.05rem}
+  .social-buttons{display:flex;gap:1rem;flex-wrap:wrap}
+  .social-btn{display:flex;align-items:center;gap:.8rem;padding:1rem 1.8rem;border-radius:50px;text-decoration:none;font-weight:600;transition:all .3s ease;flex:1;min-width:200px;justify-content:center}
+  .social-btn.instagram{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:white}
+  .social-btn.facebook{background:#1877F2;color:white}
+  .social-btn:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+  .social-btn svg{width:24px;height:24px}
+
+  /* FOOTER */
+  footer{background:var(--burgundy);color:white;padding:3rem 0 1.5rem;text-align:center}
+  .footer-content{margin-bottom:2rem}
+  .footer-logo{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;margin-bottom:1rem}
+  .footer-text{opacity:.9;margin-bottom:1.5rem;font-size:.95rem}
+  .footer-bottom{padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.15);font-size:.85rem;opacity:.8}
+
+  /* ANIMATIONS */
+  @keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+
+  /* RESPONSIVE */
+  @media(max-width:968px){
+    .hero-content,.about-content,.contact-grid{grid-template-columns:1fr;gap:3rem}
+    .hero-text h1{font-size:2.5rem}
+    .hero-image img{height:450px}
+    .about-image img{height:400px}
+    .hero-float-card.top{left:10px}
+    .hero-float-card.bottom{right:10px}
+    .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--ivory);flex-direction:column;padding:1.5rem;gap:1rem;box-shadow:var(--shadow-md)}
+    .nav-links.active{display:flex}
+    .mobile-menu-btn{display:block}
+  }
+  @media(max-width:640px){
+    .hero-text h1{font-size:2rem}
+    .section-header h2{font-size:2rem}
+    .about-text h2{font-size:2rem}
+    .hero-float-card{display:none}
+    .btn-outline{margin-left:0;margin-top:.8rem}
+    .social-buttons{flex-direction:column}
+    .social-btn{width:100%}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-content">
+      <a href="#" class="logo"><span class="logo-mark">🐾</span> Paws &amp; Polish</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#benefits">Benefits</a></li>
+        <li><a href="#transformations">Transformations</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#contact" class="nav-cta">Apply Now</a></li>
+      </ul>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1>Transform Your Pet with <span>Professional</span> Grooming</h1>
+        <p>Join our exclusive grooming program where your furry friend receives spa-quality care, personalized attention, and breed-specific styling from certified professionals.</p>
+        <div class="hero-badges">
+          <div class="hero-badge"><span class="hero-badge-dot"></span> Certified Experts</div>
+          <div class="hero-badge"><span class="hero-badge-dot"></span> Premium Products</div>
+          <div class="hero-badge"><span class="hero-badge-dot"></span> 5-Star Service</div>
+        </div>
+        <a href="#contact" class="btn">Apply Now</a>
+        <a href="#about" class="btn btn-outline">Learn More</a>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=800&q=80" alt="Beautifully groomed dog">
+        <div class="hero-float-card top">
+          <div class="hero-float-icon">⭐</div>
+          <div><strong>4.9 / 5.0</strong><span>500+ Happy Pets</span></div>
+        </div>
+        <div class="hero-float-card bottom">
+          <div class="hero-float-icon">🐶</div>
+          <div><strong>Next Available</strong><span>Today at 2:30 PM</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-content">
+      <div class="about-image reveal">
+        <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?w=800&q=80" alt="Professional grooming in action">
+      </div>
+      <div class="about-text reveal">
+        <span class="section-tag">About Our Program</span>
+        <h2>Comprehensive Pet Care Tailored to Your Needs</h2>
+        <p>Our grooming program goes beyond basic bathing. We offer a complete wellness experience designed to keep your pet looking beautiful, feeling comfortable, and staying healthy.</p>
+        <p>Each session is customized based on your pet's breed, coat type, skin condition, and temperament. Our certified groomers use only premium, pet-safe products and gentle techniques that reduce stress and maximize comfort.</p>
+        <ul class="about-features">
+          <li>Breed-specific styling and cuts</li>
+          <li>Hypoallergenic, organic shampoos</li>
+          <li>Stress-free handling techniques</li>
+          <li>Comprehensive health checks</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits" id="benefits">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Why Choose Us</span>
+      <h2>Program Benefits</h2>
+      <p>Everything your pet needs for a healthy, happy, and beautiful life</p>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-card reveal">
+        <div class="benefit-icon">🏆</div>
+        <h3>Expert Groomers</h3>
+        <p>Our team consists of certified professionals with 10+ years of experience in breed-specific grooming and handling.</p>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-icon">🌿</div>
+        <h3>Premium Products</h3>
+        <p>We use only organic, hypoallergenic shampoos and conditioners that are gentle on sensitive skin and coats.</p>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-icon">💆</div>
+        <h3>Stress-Free Experience</h3>
+        <p>Calm, patient handling with breaks as needed. We specialize in anxious pets and use positive reinforcement techniques.</p>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-icon">✨</div>
+        <h3>Complete Care</h3>
+        <p>From bathing and brushing to nail trimming and ear cleaning, we provide comprehensive grooming in one session.</p>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-icon">🏥</div>
+        <h3>Health Monitoring</h3>
+        <p>We check for skin issues, parasites, and other health concerns during each visit and alert you to any findings.</p>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-icon">📅</div>
+        <h3>Flexible Scheduling</h3>
+        <p>Easy online booking with flexible hours. We work around your schedule to make grooming convenient and hassle-free.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE/AFTER -->
+<section class="before-after" id="transformations">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Real Results</span>
+      <h2>Before &amp; After Transformations</h2>
+      <p>See the amazing difference our professional grooming makes — same breed, stunning results</p>
+    </div>
+    <div class="ba-grid">
+      <!-- Golden Retriever - SAME BREED -->
+      <div class="ba-card reveal">
+        <div class="ba-images">
+          <div class="ba-img">
+            <span class="ba-label">Before</span>
+            <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?w=500&q=80" alt="Unkempt Golden Retriever before grooming">
+          </div>
+          <div class="ba-img">
+            <span class="ba-label after">After</span>
+            <img src="https://images.unsplash.com/photo-1633722715463-d30f4f325e24?w=500&q=80" alt="Groomed Golden Retriever after grooming">
+          </div>
+          <div class="ba-divider">→</div>
+          <span class="ba-breed">Golden Retriever</span>
+        </div>
+        <div class="ba-content">
+          <h3>Golden Retriever Makeover</h3>
+          <p>From matted and dull to shiny and beautifully styled with breed-specific trimming.</p>
+        </div>
+      </div>
+      <!-- Persian Cat - SAME BREED -->
+      <div class="ba-card reveal">
+        <div class="ba-images">
+          <div class="ba-img">
+            <span class="ba-label">Before</span>
+            <img src="https://images.unsplash.com/photo-1592194996308-7b43878e84a6?w=500&q=80" alt="Unkempt Persian cat before grooming">
+          </div>
+          <div class="ba-img">
+            <span class="ba-label after">After</span>
+            <img src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131?w=500&q=80" alt="Groomed Persian cat after grooming">
+          </div>
+          <div class="ba-divider">→</div>
+          <span class="ba-breed">Persian Cat</span>
+        </div>
+        <div class="ba-content">
+          <h3>Persian Cat Refresh</h3>
+          <p>Gentle de-tangling and coat conditioning transformed this long-haired beauty.</p>
+        </div>
+      </div>
+      <!-- Poodle - SAME BREED with visible puppy cut -->
+      <div class="ba-card reveal">
+        <div class="ba-images">
+          <div class="ba-img">
+            <span class="ba-label">Before</span>
+            <img src="https://images.unsplash.com/photo-1605897472359-85e4b864757c?w=500&q=80" alt="Unkempt Poodle before grooming">
+          </div>
+          <div class="ba-img">
+            <span class="ba-label after">After</span>
+            <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=500&q=80" alt="Poodle with fresh puppy cut">
+          </div>
+          <div class="ba-divider">→</div>
+          <span class="ba-breed">Poodle</span>
+        </div>
+        <div class="ba-content">
+          <h3>Poodle Puppy Cut</h3>
+          <p>Fresh puppy cut with soothing oatmeal bath for this adorable poodle's sensitive skin.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT & SOCIAL -->
+<section class="contact-social" id="contact">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Get Started</span>
+      <h2>Apply Now &amp; Connect With Us</h2>
+      <p>Ready to give your pet the best grooming experience? Contact us today or follow us on social media</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <h3>Contact Information</h3>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2C6 2 3 5 3 9C3 14 10 18 10 18C10 18 17 14 17 9C17 5 14 2 10 2Z" stroke="white" stroke-width="1.5"/><circle cx="10" cy="9" r="2" stroke="white" stroke-width="1.5"/></svg>
+          </div>
+          <div>
+            <h4>Location</h4>
+            <p>123 Pet Care Lane, Suite 100<br>Springfield, IL 62701</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 5L10 11L17 5" stroke="white" stroke-width="1.5"/><rect x="3" y="5" width="14" height="10" stroke="white" stroke-width="1.5"/></svg>
+          </div>
+          <div>
+            <h4>Email &amp; Phone</h4>
+            <p><a href="mailto:hello@pawsandpolish.com">hello@pawsandpolish.com</a><br><a href="tel:+15551234567">(555) 123-4567</a></p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="white" stroke-width="1.5"/><path d="M10 6V10L13 12" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <div>
+            <h4>Hours</h4>
+            <p>Mon-Fri: 8AM - 6PM<br>Saturday: 9AM - 5PM<br>Sunday: Closed</p>
+          </div>
+        </div>
+      </div>
+      <div class="social-section reveal">
+        <h3>Follow Us on Social Media</h3>
+        <p>Stay connected for grooming tips, special offers, and adorable pet transformations. Join our community of pet lovers!</p>
+        <div class="social-buttons">
+          <a href="https://instagram.com" target="_blank" class="social-btn instagram">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="white" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="white" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.5" fill="white"/></svg>
+            Instagram
+          </a>
+          <a href="https://facebook.com" target="_blank" class="social-btn facebook">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Facebook
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-logo">🐾 Paws &amp; Polish</div>
+      <p class="footer-text">Premium pet grooming with love and care</p>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Paws &amp; Polish Pet Grooming Studio. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu
+  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+  const navLinks = document.getElementById('navLinks');
+  mobileMenuBtn.addEventListener('click', () => navLinks.classList.toggle('active'));
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => navLinks.classList.remove('active'));
+  });
+
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Smooth scrolling
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if (href === '#') return;
+      e.preventDefault();
+      const target = document.querySelector(href);
+      if (target) {
+        window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
 
