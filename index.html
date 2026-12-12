@@ -361,6 +361,18 @@
   .benefit-card h3 { font-size: 1.4rem; margin-bottom: 1rem; }
   .benefit-card p { color: var(--text-light); font-size: .95rem; line-height: 1.7; }
 
+  /* Image-led benefit cards */
+  .benefits-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+  .benefit-card { padding: 0; text-align: left; }
+  .benefit-photo { width: 100%; height: 250px; object-fit: cover; }
+  .benefit-copy { padding: 1.25rem 1.5rem 1.5rem; }
+  .benefit-card h3 { margin-bottom: .35rem; }
+  .benefit-card p { font-size: .9rem; line-height: 1.45; }
+  @media (max-width: 700px) {
+    .benefits-grid { grid-template-columns: 1fr; }
+    .benefit-photo { height: 230px; }
+  }
+
   /* Before and after */
   .before-after { background: var(--ivory); }
   .ba-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.5rem; }
@@ -567,7 +579,9 @@
   @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
   @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 
-  .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal { opacity: 1; transform: none; transition: opacity .7s ease, transform .7s ease; }
+  .reveal-ready .reveal { opacity: 0; transform: translateY(30px); }
+  .reveal-ready .reveal.visible { opacity: 1; transform: translateY(0); }
   .reveal.visible { opacity: 1; transform: translateY(0); }
 
   /* Responsive */
@@ -645,8 +659,8 @@
   <div class="container">
     <div class="hero-content">
       <div class="hero-text">
-        <h1>Transform Your Pet with <span>Professional</span> Grooming</h1>
-        <p>Join our exclusive grooming program where your furry friend receives spa-quality care, personalized attention, and breed-specific styling from certified professionals.</p>
+        <h1>Fresh Looks. <span>Happy Pets.</span></h1>
+        <p>Gentle, professional grooming tailored to your pet.</p>
         <div class="hero-badges">
           <div class="hero-badge"><span class="hero-badge-dot"></span> Certified Experts</div>
           <div class="hero-badge"><span class="hero-badge-dot"></span> Premium Products</div>
@@ -678,14 +692,12 @@
       </div>
       <div class="about-text reveal">
         <span class="section-tag">About Our Program</span>
-        <h2>Comprehensive Pet Care Tailored to Your Needs</h2>
-        <p>Our grooming program goes beyond basic bathing. We offer a complete wellness experience designed to keep your pet looking beautiful, feeling comfortable, and staying healthy.</p>
-        <p>Each session is customized based on your pet's breed, coat type, skin condition, and temperament. Our certified groomers use only premium, pet-safe products and gentle techniques that reduce stress and maximize comfort.</p>
+        <h2>Grooming, Made Comfortable</h2>
+        <p>Personalized grooming to keep your pet clean, comfortable, and looking their best. Our groomers use gentle techniques and pet-safe products for every coat and temperament.</p>
         <ul class="about-features">
           <li>Breed-specific styling and cuts</li>
           <li>Hypoallergenic, organic shampoos</li>
           <li>Stress-free handling techniques</li>
-          <li>Comprehensive health checks</li>
         </ul>
       </div>
     </div>
@@ -696,40 +708,21 @@
   <div class="container">
     <div class="section-header reveal">
       <span class="section-tag">Why Choose Us</span>
-      <h2>Program Benefits</h2>
-      <p>Everything your pet needs for a healthy, happy, and beautiful life</p>
+      <h2>Care They Can Feel</h2>
     </div>
     <div class="benefits-grid">
-      <div class="benefit-card reveal">
-        <div class="benefit-icon">🏆</div>
-        <h3>Expert Groomers</h3>
-        <p>Our team consists of certified professionals with 10+ years of experience in breed-specific grooming and handling.</p>
-      </div>
-      <div class="benefit-card reveal">
-        <div class="benefit-icon">🌿</div>
-        <h3>Premium Products</h3>
-        <p>We use only organic, hypoallergenic shampoos and conditioners that are gentle on sensitive skin and coats.</p>
-      </div>
-      <div class="benefit-card reveal">
-        <div class="benefit-icon">💆</div>
-        <h3>Stress-Free Experience</h3>
-        <p>Calm, patient handling with breaks as needed. We specialize in anxious pets and use positive reinforcement techniques.</p>
-      </div>
-      <div class="benefit-card reveal">
-        <div class="benefit-icon">✨</div>
-        <h3>Complete Care</h3>
-        <p>From bathing and brushing to nail trimming and ear cleaning, we provide comprehensive grooming in one session.</p>
-      </div>
-      <div class="benefit-card reveal">
-        <div class="benefit-icon">🏥</div>
-        <h3>Health Monitoring</h3>
-        <p>We check for skin issues, parasites, and other health concerns during each visit and alert you to any findings.</p>
-      </div>
-      <div class="benefit-card reveal">
-        <div class="benefit-icon">📅</div>
-        <h3>Flexible Scheduling</h3>
-        <p>Easy online booking with flexible hours. We work around your schedule to make grooming convenient and hassle-free.</p>
-      </div>
+      <article class="benefit-card reveal">
+        <img class="benefit-photo" src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?w=800&amp;q=80" alt="A groomer caring for a dog" loading="lazy">
+        <div class="benefit-copy"><h3>Gentle Grooming</h3><p>Patient care for every pet.</p></div>
+      </article>
+      <article class="benefit-card reveal">
+        <img class="benefit-photo" src="https://images.unsplash.com/photo-1552053831-71594a27632d?w=800&amp;q=80" alt="A happy golden retriever after grooming" loading="lazy">
+        <div class="benefit-copy"><h3>Coat Care</h3><p>Clean, soft, healthy-looking coats.</p></div>
+      </article>
+      <article class="benefit-card reveal">
+        <img class="benefit-photo" src="https://images.unsplash.com/photo-1592194996308-7b43878e84a6?w=800&amp;q=80" alt="A well-cared-for cat" loading="lazy">
+        <div class="benefit-copy"><h3>All Pets Welcome</h3><p>Personal care for cats and dogs.</p></div>
+      </article>
     </div>
   </div>
 </section>
@@ -739,7 +732,7 @@
     <div class="section-header reveal">
       <span class="section-tag">Real Results</span>
       <h2>Before &amp; After Transformations</h2>
-      <p>See the amazing difference our professional grooming makes — same breed, stunning results</p>
+      <p>A fresh look, captured in photos.</p>
     </div>
 
     <div class="ba-grid">
@@ -758,7 +751,7 @@
         </div>
         <div class="ba-content">
           <h3>Golden Retriever Makeover</h3>
-          <p>From matted and dull to shiny and beautifully styled with breed-specific trimming.</p>
+          <p>A fresh, tidy coat.</p>
         </div>
       </div>
 
@@ -777,7 +770,7 @@
         </div>
         <div class="ba-content">
           <h3>Persian Cat Refresh</h3>
-          <p>Gentle de-tangling and coat conditioning transformed this long-haired beauty.</p>
+          <p>Gentle de-tangling and coat care.</p>
         </div>
       </div>
 
@@ -801,7 +794,7 @@
         </div>
         <div class="ba-content">
           <h3>Poodle Puppy Cut</h3>
-          <p>Fresh puppy cut with soothing oatmeal bath for this adorable poodle's sensitive skin.</p>
+          <p>A gentle bath and a fresh puppy cut.</p>
         </div>
       </div>
     </div>
@@ -813,7 +806,7 @@
     <div class="section-header reveal">
       <span class="section-tag">Book a Visit</span>
       <h2>Register for Grooming</h2>
-      <p>Tell us about your pet and preferred appointment. We’ll confirm the booking with you.</p>
+      <p>Share your pet’s details. We’ll confirm by WhatsApp.</p>
     </div>
 
     <div class="booking-card reveal">
@@ -868,8 +861,8 @@
   <div class="container">
     <div class="section-header reveal">
       <span class="section-tag">Get Started</span>
-      <h2>Apply Now &amp; Connect With Us</h2>
-      <p>Ready to give your pet the best grooming experience? Contact us today or follow us on social media.</p>
+      <h2>Visit or Contact Us</h2>
+      <p>Questions? Get in touch or follow along.</p>
     </div>
 
     <div class="contact-grid">
@@ -921,7 +914,7 @@
 
       <div class="social-section reveal">
         <h3>Follow Us on Social Media</h3>
-        <p>Stay connected for grooming tips, special offers, and adorable pet transformations. Join our community of pet lovers!</p>
+        <p>See our latest freshly groomed pets.</p>
         <div class="social-buttons">
           <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-btn instagram">
             <svg viewBox="0 0 24 24" fill="none">
@@ -989,17 +982,21 @@
     });
   });
 
-  // Reveal sections on scroll
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-
-  document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
+  // Reveal sections on scroll, while keeping content visible without JavaScript support.
+  if ('IntersectionObserver' in window) {
+    document.body.classList.add('reveal-ready');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05, rootMargin: '0px 0px -50px 0px' });
+    document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
+  } else {
+    document.querySelectorAll('.reveal').forEach((element) => element.classList.add('visible'));
+  }
 
   // Booking form opens WhatsApp with the appointment request.
   // Replace this with the studio number in international format, digits only.
