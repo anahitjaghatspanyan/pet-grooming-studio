@@ -25,9 +25,13 @@
       --radius: 20px;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
       margin: 0;
@@ -37,7 +41,9 @@
       line-height: 1.6;
     }
 
-    a { color: inherit; }
+    a {
+      color: inherit;
+    }
 
     .container {
       width: min(1120px, calc(100% - 40px));
@@ -73,7 +79,9 @@
       white-space: nowrap;
     }
 
-    .brand-name span { color: #d7838e; }
+    .brand-name span {
+      color: #d7838e;
+    }
 
     .home-label {
       padding: 5px 10px;
@@ -183,8 +191,16 @@
       text-transform: uppercase;
     }
 
-    h1, h2, h3 { margin-top: 0; }
-    h1, h2 { font-family: "Playfair Display", serif; }
+    h1,
+    h2,
+    h3 {
+      margin-top: 0;
+    }
+
+    h1,
+    h2 {
+      font-family: "Playfair Display", serif;
+    }
 
     h1 {
       max-width: 720px;
@@ -224,7 +240,9 @@
       font-weight: 700;
     }
 
-    section { padding: 78px 0; }
+    section {
+      padding: 78px 0;
+    }
 
     .section-heading {
       max-width: 700px;
@@ -267,6 +285,45 @@
       box-shadow: 0 20px 46px rgba(70, 39, 38, .13);
     }
 
+    .service-icon {
+      display: grid;
+      width: 50px;
+      height: 50px;
+      margin-bottom: 18px;
+      place-items: center;
+      border-radius: 16px;
+      background: var(--blush);
+      font-size: 24px;
+    }
+
+    .service-card h3 {
+      margin-bottom: 8px;
+      font-size: 21px;
+    }
+
+    .service-card > p {
+      margin-bottom: 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .service-card ul {
+      display: grid;
+      gap: 8px;
+      margin: 0 0 22px;
+      padding: 0;
+      color: var(--muted);
+      font-size: 14px;
+      list-style: none;
+    }
+
+    .service-card li::before {
+      content: "✓";
+      margin-right: 9px;
+      color: var(--burgundy);
+      font-weight: 700;
+    }
+
     .service-photo {
       width: 100%;
       aspect-ratio: 16 / 10;
@@ -280,16 +337,9 @@
       padding: 20px 22px 18px;
     }
 
-    .service-body h3 {
-      margin-bottom: 6px;
-      font-size: 21px;
-    }
-
-    .service-body > p {
-      margin: 0 0 16px;
-      color: var(--muted);
-      font-size: 14px;
-    }
+    .service-body h3 { margin-bottom: 6px; }
+    .service-body > p { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+    .service-body .price-line { margin-top: auto; }
 
     .price-line {
       display: flex;
@@ -325,7 +375,9 @@
       text-align: center;
     }
 
-    .size-section { background: #f7eeea; }
+    .size-section {
+      background: #f7eeea;
+    }
 
     .size-grid {
       display: grid;
@@ -352,7 +404,9 @@
       font-size: 14px;
     }
 
-    .visit-section { padding-top: 74px; }
+    .visit-section {
+      padding-top: 74px;
+    }
 
     .visit-grid {
       display: grid;
@@ -367,9 +421,14 @@
       line-height: 1.15;
     }
 
-    .visit-copy p { color: var(--muted); }
+    .visit-copy p {
+      color: var(--muted);
+    }
 
-    .steps { display: grid; gap: 14px; }
+    .steps {
+      display: grid;
+      gap: 14px;
+    }
 
     .step {
       display: flex;
@@ -403,7 +462,9 @@
       font-size: 13px;
     }
 
-    .cta-section { padding: 0 0 82px; }
+    .cta-section {
+      padding: 0 0 82px;
+    }
 
     .cta-box {
       display: flex;
@@ -434,7 +495,9 @@
       color: var(--burgundy);
     }
 
-    .cta-box .button:hover { background: var(--blush); }
+    .cta-box .button:hover {
+      background: var(--blush);
+    }
 
     .site-footer {
       padding: 28px 0;
@@ -456,18 +519,37 @@
       gap: 18px;
     }
 
-    .footer-links a { text-decoration: none; }
-    .footer-links a:hover { color: var(--burgundy); }
+    .footer-links a {
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--burgundy);
+    }
 
     @media (max-width: 800px) {
-      .nav-links { gap: 14px; }
-      .nav-links a { font-size: 13px; }
-      .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .visit-grid { grid-template-columns: 1fr; gap: 25px; }
+      .nav-links {
+        gap: 14px;
+      }
+
+      .nav-links a {
+        font-size: 13px;
+      }
+
+      .service-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .visit-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
     }
 
     @media (max-width: 620px) {
-      .container { width: min(100% - 28px, 1120px); }
+      .container {
+        width: min(100% - 28px, 1120px);
+      }
 
       .header-inner {
         min-height: auto;
@@ -477,7 +559,9 @@
         padding: 14px 0;
       }
 
-      .brand { font-size: 20px; }
+      .brand {
+        font-size: 20px;
+      }
 
       .nav-links {
         width: 100%;
@@ -485,16 +569,32 @@
         gap: 8px 17px;
       }
 
-      .header-cta { display: none; }
-      .hero { padding: 62px 0 58px; }
-      .hero-copy { font-size: 16px; }
-      section { padding: 58px 0; }
+      .header-cta {
+        display: none;
+      }
+
+      .hero {
+        padding: 62px 0 58px;
+      }
+
+      .hero-copy {
+        font-size: 16px;
+      }
+
+      section {
+        padding: 58px 0;
+      }
 
       .service-grid,
-      .size-grid { grid-template-columns: 1fr; }
+      .size-grid {
+        grid-template-columns: 1fr;
+      }
 
       .service-body { padding: 18px; }
-      .cta-section { padding-bottom: 58px; }
+
+      .cta-section {
+        padding-bottom: 58px;
+      }
 
       .cta-box {
         align-items: flex-start;
@@ -570,75 +670,28 @@
 
         <div class="service-grid">
           <article class="service-card">
-            <img class="service-photo" src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="A dog enjoying a grooming bath" loading="lazy">
-            <div class="service-body">
-              <h3>Bath &amp; Brush</h3>
-              <p>A gentle bath and a thorough brush-out.</p>
-              <div class="price-line">
-                <span class="price">From $35</span>
-                <span class="price-note">Varies by size<br>and coat</span>
-              </div>
-            </div>
+            <img class="service-photo" src="c06394da3462ead2c19d3e8c32c4d883.jpg" alt="A dog ready for a bath and brush" loading="lazy">
+            <div class="service-body"><h3>Bath &amp; Brush</h3><p>A gentle bath and a thorough brush-out.</p><div class="price-line"><span class="price">From $35</span><span class="price-note">Varies by size<br>and coat</span></div></div>
           </article>
-
           <article class="service-card">
             <img class="service-photo" src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="A freshly groomed golden retriever" loading="lazy">
-            <div class="service-body">
-              <h3>Full Groom</h3>
-              <p>Bath, haircut, and finishing touches.</p>
-              <div class="price-line">
-                <span class="price">From $55</span>
-                <span class="price-note">Varies by size<br>and coat</span>
-              </div>
-            </div>
+            <div class="service-body"><h3>Full Groom</h3><p>Bath, haircut, and finishing touches.</p><div class="price-line"><span class="price">From $55</span><span class="price-note">Varies by size<br>and coat</span></div></div>
           </article>
-
           <article class="service-card">
             <img class="service-photo" src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="A puppy ready for a gentle first groom" loading="lazy">
-            <div class="service-body">
-              <h3>Puppy Introduction</h3>
-              <p>A calm first grooming visit.</p>
-              <div class="price-line">
-                <span class="price">From $30</span>
-                <span class="price-note">Based on your<br>puppy’s needs</span>
-              </div>
-            </div>
+            <div class="service-body"><h3>Puppy Introduction</h3><p>A calm first grooming visit.</p><div class="price-line"><span class="price">From $30</span><span class="price-note">Based on your<br>puppy’s needs</span></div></div>
           </article>
-
           <article class="service-card">
-            <img class="service-photo" src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="A happy dog after a grooming visit" loading="lazy">
-            <div class="service-body">
-              <h3>Nail Trim</h3>
-              <p>Quick nail care for comfortable paws.</p>
-              <div class="price-line">
-                <span class="price">From $15</span>
-                <span class="price-note">Appointment<br>length varies</span>
-              </div>
-            </div>
+            <img class="service-photo" src="d91fe4ecb464e4890be5cb86f9e24973.jpg" alt="Gentle paw and nail trim" loading="lazy">
+            <div class="service-body"><h3>Nail Trim</h3><p>Quick nail care for comfortable paws.</p><div class="price-line"><span class="price">From $15</span><span class="price-note">Appointment<br>length varies</span></div></div>
           </article>
-
           <article class="service-card">
-            <img class="service-photo" src="https://images.unsplash.com/photo-1592194996308-7b43878e84a6?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="A cat with a clean, brushed coat" loading="lazy">
-            <div class="service-body">
-              <h3>Face, Feet &amp; Tidy</h3>
-              <p>A quick refresh between full grooms.</p>
-              <div class="price-line">
-                <span class="price">From $25</span>
-                <span class="price-note">For manageable<br>coats</span>
-              </div>
-            </div>
+            <img class="service-photo" src="616264edf0db2049f3ebd4548200c5fb.jpg" alt="A dog getting a face and coat tidy" loading="lazy">
+            <div class="service-body"><h3>Face, Feet &amp; Tidy</h3><p>A quick refresh between full grooms.</p><div class="price-line"><span class="price">From $25</span><span class="price-note">For manageable<br>coats</span></div></div>
           </article>
-
           <article class="service-card">
-            <img class="service-photo" src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="A dog with a shiny, brushed coat" loading="lazy">
-            <div class="service-body">
-              <h3>De-shedding</h3>
-              <p>Extra brushing to remove loose undercoat.</p>
-              <div class="price-line">
-                <span class="price">From $20</span>
-                <span class="price-note">Add-on to bath<br>or full groom</span>
-              </div>
-            </div>
+            <img class="service-photo" src="cd02f7f3a81a87ccf81785c646e02784.jpg" alt="A cat being brushed to remove loose fur" loading="lazy">
+            <div class="service-body"><h3>De-shedding</h3><p>Extra brushing to remove loose undercoat.</p><div class="price-line"><span class="price">From $20</span><span class="price-note">Add-on to bath<br>or full groom</span></div></div>
           </article>
         </div>
 
@@ -657,11 +710,15 @@
         <div class="size-grid">
           <article class="size-card">
             <h3>What can affect the price?</h3>
-            <p>Size, coat, and grooming needs affect the final price.</p>
+            <p>
+              Size, coat, and grooming needs affect the final price.
+            </p>
           </article>
           <article class="size-card">
             <h3>Not sure which service to choose?</h3>
-            <p>Tell us what your pet needs and we’ll suggest a service.</p>
+            <p>
+              Tell us what your pet needs and we’ll suggest a service.
+            </p>
           </article>
         </div>
       </div>
